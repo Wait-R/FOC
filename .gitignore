@@ -1,0 +1,68 @@
+# =====================================================================
+# STM32 / Keil MDK (uVision) + STM32CubeMX 屏蔽项
+# 参考 Rain/BootLoader 仓库的屏蔽项模板，按本项目目录结构裁剪。
+# 原则：仓库只保留源码、工程配置和第三方库源码；
+#       编译产物、体积分析报告、本机个人设置一律不入库。
+# =====================================================================
+
+# -------------------- Keil 编译输出目录 --------------------
+MDK-ARM/FOC_v3/
+MDK-ARM/Objects/
+MDK-ARM/Listings/
+MDK-ARM/DebugConfig/
+
+# -------------------- Keil 本机 / 个人设置 --------------------
+*.uvguix.*
+*.uvguix
+MDK-ARM/*.scvd
+MDK-ARM/JLinkLog.txt
+MDK-ARM/JLinkSettings.ini
+*.uvoptx.bak
+
+# -------------------- 编译 / 链接通用产物 --------------------
+# 均可由源码 + 工程文件重新生成，出现在任何目录都不入库。
+*.o
+*.d
+*.crf
+*.axf
+*.dep
+*.lnp
+*.map
+*.lst
+*.htm
+*.iex
+*.hex
+*.bin
+*.elf
+*.sct
+*.Bak
+
+# -------------------- IDE / 编辑器 --------------------
+MDK-ARM/.vscode/
+.vscode/
+.idea/
+*.code-workspace
+
+# -------------------- 本机工具与体积分析报告 --------------------
+*.exe
+MDK-ARM/*_analysis.xlsx
+MDK-ARM/*_sort_by_*.csv
+MDK-ARM/*_alog.txt
+
+# -------------------- 系统与临时文件 --------------------
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+*.swp
+.DS_Store
+
+# -------------------- 例外：必须入库的工程文件 --------------------
+# 分散加载文件由 FOC_v3.uvprojx 的 <ScatterFile> 直接引用，不能剔除。
+!MDK-ARM/stm32g474xx_flash.sct
